@@ -1,16 +1,38 @@
 class Tarefa {
     titulo: string;
     descricao: string;
-    data: Date;
+    data: string;
 
     constructor(tituloRecebido: string, descricaoRecebida: string) {
         this.titulo = tituloRecebido;
         this.descricao = descricaoRecebida;
-        this.data = new Date(); 
+        this.data = new Date().toLocaleString(); 
+    }
+
+    adicionar() {
+        // criando a estutura basica do elemento 'checkbox'
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.id = Date();
+
+        // criando um 'label' para facil identificacao do elemento 'checkbox'
+        const label = document.createElement('label');
+        label.htmlFor = checkbox.id;
+        label.innerHTML = `<strong>${this.titulo}</strong>: ${this.descricao}. (${this.data})`;
+
+        // adicionando os elementos 'checkbox' e 'label' em um elemento 'li'
+        const li = document.createElement('li');
+        li.appendChild(checkbox);
+        li.appendChild(label);
+
+        return li;
     }
 }
 
-const btn = document.getElementById('btnAdicionar') as HTMLInputElement;
+const btn = document.getElementById('botao') as HTMLButtonElement;
 btn.addEventListener('click', (event: MouseEvent) => {
-    alert('Clicou!');
+    const inputTitulo = document.getElementById('titulo') as HTMLInputElement;
+    const inputDescricao = document.getElementById('descricao') as HTMLInputElement;
+    const novaTarefa = new Tarefa(inputTitulo.value, inputDescricao.value);
+    document.getElementById('tarefas')?.appendChild(novaTarefa.adicionar());
 });

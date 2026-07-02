@@ -6,10 +6,28 @@ class Tarefa {
     constructor(tituloRecebido, descricaoRecebida) {
         this.titulo = tituloRecebido;
         this.descricao = descricaoRecebida;
-        this.data = new Date();
+        this.data = new Date().toLocaleString();
+    }
+    adicionar() {
+        // criando a estutura basica do elemento 'checkbox'
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.id = Date();
+        // criando um 'label' para facil identificacao do elemento 'checkbox'
+        const label = document.createElement('label');
+        label.htmlFor = checkbox.id;
+        label.innerHTML = `<strong>${this.titulo}</strong>: ${this.descricao}. (${this.data})`;
+        // adicionando os elementos 'checkbox' e 'label' em um elemento 'li'
+        const li = document.createElement('li');
+        li.appendChild(checkbox);
+        li.appendChild(label);
+        return li;
     }
 }
-const btn = document.getElementById('btnAdicionar');
+const btn = document.getElementById('botao');
 btn.addEventListener('click', (event) => {
-    alert('Clicou!');
+    const inputTitulo = document.getElementById('titulo');
+    const inputDescricao = document.getElementById('descricao');
+    const novaTarefa = new Tarefa(inputTitulo.value, inputDescricao.value);
+    document.getElementById('tarefas')?.appendChild(novaTarefa.adicionar());
 });
