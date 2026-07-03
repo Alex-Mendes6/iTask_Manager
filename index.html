@@ -10,11 +10,13 @@
 <body>
     <header>Gerenciador de Tarefas</header>
 
-    <div class="novasTarefas">
-        <input id="titulo" type="text" placeholder="Título" required>
-        <input id="descricao" type="text" placeholder="Descrição" required>
-        <div class="btn"><button id="botao">Adicionar</button></div>
-    </div>
+    <form id="meuForm">
+        <div class="novasTarefas">
+            <input id="titulo" type="text" placeholder="Título" required>
+            <input id="descricao" type="text" placeholder="Descrição" required>
+            <div class="btn"><button type="submit" id="botao">Adicionar</button></div>
+        </div>
+    </form>
 
     <ul id="tarefas">
         </ul>

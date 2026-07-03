@@ -41,3 +41,14 @@ btn.addEventListener('click', (event) => {
     const novaTarefa = new Tarefa(inputTitulo.value, inputDescricao.value);
     document.getElementById('tarefas')?.appendChild(novaTarefa.adicionar());
 });
+const form = document.getElementById('meuForm');
+form.addEventListener('submit', (evento) => {
+    // impedindo a pagina de ser recarregada apos clicar no botao
+    evento.preventDefault();
+    // limpando os dois campos do form apos ele ser enviado
+    const formTitulo = document.getElementById('titulo');
+    const formDescricao = document.getElementById('descricao');
+    formTitulo.value = '';
+    formDescricao.value = '';
+    console.log('Valores após limpeza:', formTitulo.value, formDescricao.value);
+});
