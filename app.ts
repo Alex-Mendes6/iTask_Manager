@@ -18,17 +18,28 @@ class Tarefa {
         // criando um 'label' para facil identificacao do elemento 'checkbox'
         const label = document.createElement('label');
         label.htmlFor = checkbox.id;
-        label.innerHTML = `<strong>${this.titulo}</strong>: ${this.descricao}. (${this.data})`;
+        label.innerHTML = `<strong>${this.titulo}</strong>: ${this.descricao} (${this.data})`;
 
         // adicionando os elementos 'checkbox' e 'label' em um elemento 'li'
         const li = document.createElement('li');
+        
         li.appendChild(checkbox);
+        checkbox.addEventListener('change', () => {
+            const liPai = checkbox.parentElement as HTMLLIElement;
+            if (checkbox.checked == true) {
+                liPai.style.textDecoration = 'line-through';
+            } else if (checkbox.checked == false) {
+                liPai.style.textDecoration = '';
+            }
+        });
+
         li.appendChild(label);
 
         return li;
-    }
+    }   
 }
 
+// logica para adicionar uma tarefa usando os textos contidos nos inputs apos clicar no botao
 const btn = document.getElementById('botao') as HTMLButtonElement;
 btn.addEventListener('click', (event: MouseEvent) => {
     const inputTitulo = document.getElementById('titulo') as HTMLInputElement;
