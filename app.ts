@@ -58,5 +58,4 @@ form.addEventListener('submit', (evento) => {
     const formDescricao = document.getElementById('descricao') as HTMLInputElement;
     formTitulo.value = '';
     formDescricao.value = '';
-    console.log('Valores após limpeza:', formTitulo.value, formDescricao.value);
 });
