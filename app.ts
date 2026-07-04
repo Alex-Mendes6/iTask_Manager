@@ -1,15 +1,21 @@
+let listaTarefas: Tarefa[] = []; // variavel global da lista de tarefas
+
 class Tarefa {
+    id: number;
     titulo: string;
     descricao: string;
     data: string;
+    concluida: boolean;
 
     constructor(tituloRecebido: string, descricaoRecebida: string) {
         this.titulo = tituloRecebido;
         this.descricao = descricaoRecebida;
         this.data = new Date().toLocaleString(); 
+        this.concluida = false;
+        this.id = Date.now() + Math.random();
     }
 
-    adicionar() {
+    adicionar(listaTarefas: Tarefa[]) {
         // criando a estutura basica do elemento 'checkbox'
         const checkbox = document.createElement('input');
         checkbox.type = 'checkbox';
@@ -22,18 +28,35 @@ class Tarefa {
 
         // adicionando os elementos 'checkbox' e 'label' em um elemento 'li'
         const li = document.createElement('li');
-        
         li.appendChild(checkbox);
+        li.appendChild(label);
+
+        const liPai = checkbox.parentElement as HTMLLIElement; // salvando o elemento pai do checkbox
+
+        // conferindo o estado atual da checkbox
+        checkbox.checked = this.concluida;
+        if (checkbox.checked) {
+            liPai.style.textDecoration = 'line-through';
+        }
+        
+        // atualizando o estado quando a checkbox e alterada
         checkbox.addEventListener('change', () => {
-            const liPai = checkbox.parentElement as HTMLLIElement;
-            if (checkbox.checked == true) {
+            this.concluida = checkbox.checked;
+            if (this.concluida) {
                 liPai.style.textDecoration = 'line-through';
-            } else if (checkbox.checked == false) {
+            } else {
                 liPai.style.textDecoration = '';
             }
+            salvarTarefas(listaTarefas);
         });
 
-        li.appendChild(label);
+        // criando um elemento botao para remover as tarefas
+        const btnRemover = document.createElement('button');
+        btnRemover.textContent = 'Remover';
+        btnRemover.addEventListener('click', () => {
+            removerTarefa(this.id); // função que remove pelo id
+        });
+        li.appendChild(btnRemover);
 
         return li;
     }   
@@ -45,7 +68,9 @@ btn.addEventListener('click', (event: MouseEvent) => {
     const inputTitulo = document.getElementById('titulo') as HTMLInputElement;
     const inputDescricao = document.getElementById('descricao') as HTMLInputElement;
     const novaTarefa = new Tarefa(inputTitulo.value, inputDescricao.value);
-    document.getElementById('tarefas')?.appendChild(novaTarefa.adicionar());
+    document.getElementById('tarefas')?.appendChild(novaTarefa.adicionar(listaTarefas));
+    listaTarefas.push(novaTarefa);
+    salvarTarefas(listaTarefas);
 });
 
 const form = document.getElementById('meuForm') as HTMLFormElement;
@@ -59,3 +84,35 @@ form.addEventListener('submit', (evento) => {
     formTitulo.value = '';
     formDescricao.value = '';
 });
+
+// logica de persistencia das tarefas adicionadas
+function carregarTarefa() {
+    const dadosSalvos = JSON.parse(localStorage.getItem('tarefas') || '[]'); // verifica os dados salvos no localStorage
+    return dadosSalvos.map((tarefa: any) => Object.assign(new Tarefa('', ''), tarefa)); // retornando o array de Tarefa
+}
+
+function salvarTarefas(listaTarefas: Tarefa[]) {
+    localStorage.setItem("tarefas", JSON.stringify(listaTarefas)); // salvando o vetor tarefas no localStorage
+}
+
+function renderizar(listaTarefas: Tarefa[]) {
+    const ul = document.getElementById('tarefas') as HTMLUListElement;
+    ul.innerHTML = '';
+    for (let i = 0; i < listaTarefas.length; i++) {
+        const tarefa: Tarefa = listaTarefas[i];
+        ul?.appendChild(tarefa.adicionar(listaTarefas)); // adicionando as tarefas salvas na lista
+    }
+}
+
+listaTarefas = carregarTarefa(); // atualizando o vetor tarefas
+renderizar(listaTarefas); // renderizando as tarefas
+
+// funcao para remover uma tarefa da lista
+function removerTarefa(id: number) {
+    const index = listaTarefas.findIndex(tarefa => tarefa.id === id);
+    if (index !== -1) {
+        listaTarefas.splice(index, 1);
+        salvarTarefas(listaTarefas);
+        renderizar(listaTarefas);
+    }
+}
