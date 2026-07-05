@@ -27,19 +27,20 @@ class Tarefa {
         li.appendChild(checkbox);
         li.appendChild(label);
         const liPai = checkbox.parentElement; // salvando o elemento pai do checkbox
+        const labelFilho = liPai.querySelector('label'); // obtendo o label dentro do liPai
         // conferindo o estado atual da checkbox
         checkbox.checked = this.concluida;
         if (checkbox.checked) {
-            liPai.style.textDecoration = 'line-through';
+            labelFilho.style.textDecoration = 'line-through';
         }
         // atualizando o estado quando a checkbox e alterada
         checkbox.addEventListener('change', () => {
             this.concluida = checkbox.checked;
             if (this.concluida) {
-                liPai.style.textDecoration = 'line-through';
+                labelFilho.style.textDecoration = 'line-through';
             }
             else {
-                liPai.style.textDecoration = '';
+                labelFilho.style.textDecoration = '';
             }
             salvarTarefas(listaTarefas);
         });
@@ -54,26 +55,28 @@ class Tarefa {
     }
 }
 // logica para adicionar uma tarefa usando os textos contidos nos inputs apos clicar no botao
-const btn = document.getElementById('botao');
-btn.addEventListener('click', (event) => {
-    const inputTitulo = document.getElementById('titulo');
-    const inputDescricao = document.getElementById('descricao');
-    const novaTarefa = new Tarefa(inputTitulo.value, inputDescricao.value);
-    document.getElementById('tarefas')?.appendChild(novaTarefa.adicionar(listaTarefas));
-    listaTarefas.push(novaTarefa);
-    salvarTarefas(listaTarefas);
-});
 const form = document.getElementById('meuForm');
 form.addEventListener('submit', (evento) => {
     // impedindo a pagina de ser recarregada apos clicar no botao
     evento.preventDefault();
+    if (!form.checkValidity()) {
+        return;
+    }
+    // criando a tarefa usando os elementos dos inputs e adicionando-a na lista
+    const inputTitulo = document.getElementById('titulo');
+    const inputDescricao = document.getElementById('descricao');
+    const novaTarefa = new Tarefa(inputTitulo.value, inputDescricao.value);
+    document.getElementById('tarefas')?.appendChild(novaTarefa.adicionar(listaTarefas));
+    // salvando a nova tarefa no array global
+    listaTarefas.push(novaTarefa);
+    salvarTarefas(listaTarefas);
     // limpando os dois campos do form apos ele ser enviado
     const formTitulo = document.getElementById('titulo');
     const formDescricao = document.getElementById('descricao');
     formTitulo.value = '';
     formDescricao.value = '';
 });
-// logica de persistencia das tarefas adicionadas
+// funcoes que garantem a logica de persistencia das tarefas adicionadas
 function carregarTarefa() {
     const dadosSalvos = JSON.parse(localStorage.getItem('tarefas') || '[]'); // verifica os dados salvos no localStorage
     return dadosSalvos.map((tarefa) => Object.assign(new Tarefa('', ''), tarefa)); // retornando o array de Tarefa
