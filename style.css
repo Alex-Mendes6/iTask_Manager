@@ -13,6 +13,10 @@ header{
     color: black;
 }
 
+button:hover{
+    cursor: pointer;
+}
+
 /* Estilo criacao de tarefas */
 
 div.novasTarefas{
@@ -58,9 +62,10 @@ div.btn button{
 }
 
 div.btn button:hover{
-    cursor: pointer;
     transform: scale(1.1)
 }
+
+/* Estilo da lista em si*/
 
 ul{
     display: flex;
@@ -68,4 +73,47 @@ ul{
     justify-content: center;
     flex-direction: column;
     list-style-type: none;
+}
+
+ul button{
+    border: 5;
+    border-color: black;
+    width: 60px;
+    font-weight: 500;
+    font-size: 10px;
+    color: black;
+    background-color: rgba(119, 23, 23, 0.877);
+    border-radius: 10px;
+    margin-left: 5px;
+}
+
+ul li{
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+ul li input[type="checkbox"]{
+    appearance: none;
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    border: 2px solid #ccc;
+    border-radius: 4px;
+    cursor: pointer;
+    background-color: white;
+    transition: all 0.2s;
+}
+
+ul li input[type="checkbox"]:checked {
+    background-color: green;
+    border-color: green;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E");
+    background-size: 16px;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+ul li label{
+    font-size: 18px;
 }
