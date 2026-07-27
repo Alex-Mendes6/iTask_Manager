@@ -1,0 +1,119 @@
+body{
+    background: #4370bf;
+    background: linear-gradient(90deg, rgba(67, 112, 191, 1) 0%, rgba(132, 87, 199, 1) 50%, rgba(237, 83, 198, 1) 100%);
+}
+
+header{
+    display: flex;
+    justify-content: center;
+    padding: 30px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 40px;
+    font-weight: 700;
+    color: black;
+}
+
+button:hover{
+    cursor: pointer;
+}
+
+/* Estilo criacao de tarefas */
+
+div.novasTarefas{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    max-width: 500px;
+    margin: 0 auto;
+    gap: 10px;
+}
+
+input#titulo, input#descricao{
+    outline: 0;
+    border: 0;
+    background-color: rgba(67, 67, 67, 0.355);
+}
+
+input#titulo{
+    width: 50%;
+    padding: 20px 15px;
+    border-radius: 20px;
+    font-size: 15px;
+}
+
+input#descricao{
+    width: 100%;
+    padding: 20px 15px;
+    border-radius: 20px;
+    font-size: 15px;
+}
+
+div.btn button{
+    border: 5;
+    border-color: purple;
+    width: 120px;
+    font-weight: 700;
+    font-size: 15px;
+    color: black;
+    background-color: rgba(132, 87, 199, 1);
+    transition: .5s;
+    border-radius: 5px;
+}
+
+div.btn button:hover{
+    transform: scale(1.1)
+}
+
+/* Estilo da lista em si*/
+
+ul{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    list-style-type: none;
+}
+
+ul button{
+    border: 5;
+    border-color: black;
+    width: 60px;
+    font-weight: 500;
+    font-size: 10px;
+    color: black;
+    background-color: rgba(119, 23, 23, 0.877);
+    border-radius: 10px;
+    margin-left: 5px;
+}
+
+ul li{
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+ul li input[type="checkbox"]{
+    appearance: none;
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    border: 2px solid #ccc;
+    border-radius: 4px;
+    cursor: pointer;
+    background-color: white;
+    transition: all 0.2s;
+}
+
+ul li input[type="checkbox"]:checked {
+    background-color: green;
+    border-color: green;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E");
+    background-size: 16px;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+ul li label{
+    font-size: 18px;
+}
